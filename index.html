@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>All White Party · Zaylune x Toca Rouge, Friday 20 November, Sala Bikini</title>
-<meta name="description" content="All White Party. Friday 20 November, Sala Bikini. Tickets online now.">
+<title>Toca Rouge · Barcelona</title>
+<meta name="description" content="Toca Rouge. House music, Barcelona. Be first to know about the next party.">
 <link rel="canonical" href="https://tocarougebarcelona.com/">
 <meta name="theme-color" content="#0b0b0c">
 <!-- Meta domain verification for the Balmes Balmes Business portfolio (added 2026-10-16).
@@ -16,8 +16,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toca Rouge">
 <meta property="og:url" content="https://tocarougebarcelona.com/">
-<meta property="og:title" content="All White Party · Zaylune x Toca Rouge, Friday 20 November, Sala Bikini">
-<meta property="og:description" content="All White Party. Friday 20 November, Sala Bikini. Tickets online now.">
+<meta property="og:title" content="Toca Rouge · Barcelona">
+<meta property="og:description" content="Toca Rouge. House music, Barcelona. Be first to know about the next party.">
 <meta property="og:image" content="https://tocarougebarcelona.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,13 +36,25 @@
       <img src="/assets/logo/tocarouge-logo-red.svg" alt="Toca Rouge"
            width="268" height="105">
     </h1>
-    <p class="details">NOV 20TH 2026<br>TILL 6 AM<br>SALA BIKINI</p>
-    <p class="venue">All White Party with Zaylune. Tickets online now. Dress code all white. Doors open at midnight.</p>
-    <a class="cta" href="https://www.fourvenues.com/paul-pfeiffer/events/the-white-affair-by-zaylune-x-toca-rouge-20-11-2026-FCZY" id="signup-link">Get a ticket</a>
+    <p class="details">House music.<br>Barcelona.</p>
+    <p class="venue">Don't miss the next party.</p>
+    <a class="cta" href="/signup.html" id="signup-link">Join the list</a>
     <footer>
       <a href="/privacy.html" id="privacy-link">Privacy</a> ·
       <a href="/impressum.html">Legal</a><span data-consent-open> &middot; <a href="#">Cookies</a></span>
     </footer>
   </main>
+  <script>
+    (function () {
+      // Carry ?src= through to the signup page. Without this, a campaign link
+      // that lands here loses its attribution the moment someone clicks the
+      // CTA — the form would record a blank ref and the code would be lost.
+      var src = (new URLSearchParams(window.location.search).get('src') || '').trim().slice(0, 64);
+      if (src) {
+        document.getElementById('signup-link').href =
+          '/signup.html?src=' + encodeURIComponent(src);
+      }
+    })();
+  </script>
 </body>
 </html>

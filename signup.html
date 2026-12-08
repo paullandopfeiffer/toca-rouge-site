@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tickets · All White Party, Friday 20 November</title>
-<meta name="description" content="All White Party. Friday 20 November, Sala Bikini. Tickets online now.">
+<title>Join the list · Toca Rouge</title>
+<meta name="description" content="Toca Rouge. House music, Barcelona. Be first to know about the next party.">
 <link rel="canonical" href="https://tocarougebarcelona.com/signup.html">
 <meta name="theme-color" content="#0b0b0c">
 <!-- Ambassador links point straight at this page (tocarougebarcelona.com/signup.html?src=…),
@@ -12,8 +12,8 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Toca Rouge">
 <meta property="og:url" content="https://tocarougebarcelona.com/signup.html">
-<meta property="og:title" content="Tickets · All White Party, Friday 20 November">
-<meta property="og:description" content="All White Party. Friday 20 November, Sala Bikini. Tickets online now.">
+<meta property="og:title" content="Join the list · Toca Rouge">
+<meta property="og:description" content="Toca Rouge. House music, Barcelona. Be first to know about the next party.">
 <meta property="og:image" content="https://tocarougebarcelona.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,8 +30,8 @@
       <img class="brand-mini" src="/assets/logo/tocarouge-wordmark-red.svg"
            alt="Toca Rouge" width="388" height="56">
     </a>
-    <h1 id="signup-heading">Tickets for the All White Party</h1>
-    <p class="subhead" id="signup-subhead">Sala Bikini, Friday 20 November. Dress code all white. Doors open at midnight. Fill this in and get your ticket on the next page.</p>
+    <h1 id="signup-heading">Don't miss the next party</h1>
+    <p class="subhead" id="signup-subhead">Join the list and be the first to know.</p>
     <form id="signup-form" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSffd653yc66nX6rRnEkaeqDe-QRgiSkMtoO40ruGuvVFexy-A/formResponse">
       <div>
         <label for="first-name">First name</label>
@@ -93,15 +93,9 @@
       <p class="privacy-note">
         By submitting, you agree to our <a href="/privacy.html">privacy notice</a>.
       </p>
-      <button type="submit" class="submit" id="submit-btn">Get a ticket</button>
+      <button type="submit" class="submit" id="submit-btn">Join the list</button>
       <p class="error" id="error-msg" role="alert">Your details are most likely saved. Please don't submit again, we'll be in touch before the next party.</p>
     </form>
-    <!-- All White Party: the ticket link on Fourvenues, shown only here, after
-         signing up, as on 2 October and Halloween. Toggled
-         with inline style, not [hidden]: .cta sets display and would beat the UA rule. -->
-    <div class="code-box" id="code-box" style="display:none">
-      <a class="cta" id="claim-link" href="https://www.fourvenues.com/paul-pfeiffer/events/the-white-affair-by-zaylune-x-toca-rouge-20-11-2026-FCZY" target="_blank" rel="noopener noreferrer">Get a ticket</a>
-    </div>
     <p class="note">
       Want more than an email? <a href="https://chat.whatsapp.com/FWIymebAuYi0KIpYEI03Yk"
          target="_blank" rel="noopener noreferrer">Become part of the community<span class="visually-hidden"> (opens WhatsApp in a new tab)</span></a>
@@ -197,7 +191,9 @@
       var timer = null;
 
       var codeBox = document.getElementById('code-box');
-      function revealCode() { codeBox.style.display = 'block'; }
+      // No ticket link while no night is on sale (evergreen, 2026-12-08). For the
+      // next night, put a #code-box with its ticket link back after the form.
+      function revealCode() { if (codeBox) codeBox.style.display = 'block'; }
 
       sink.addEventListener('load', function () {
         if (!submitted) return;      // ignore the iframe's initial about:blank
@@ -215,10 +211,8 @@
         // Reuse the heading/subhead rather than a separate low-key <p> for
         // the confirmation — Paul wanted it to carry the same weight as the
         // pitch it replaces, not read as a footnote. 2026-09-23.
-        // Not "You're on the list": the signup only collects data, and the
-        // ticket is bought on Fourvenues.
-        heading.textContent = "One more step";
-        subhead.textContent = "Get your ticket on Fourvenues.";
+        heading.textContent = "You're on the list";
+        subhead.textContent = "See you soon. We'll let you know as soon as the next one's on.";
         revealCode();
       }
 
@@ -246,7 +240,7 @@
         // for a second submission, which is how one visitor becomes two rows.
         timer = setTimeout(function () {
           btn.disabled = false;
-          btn.textContent = 'Get a ticket';
+          btn.textContent = 'Join the list';
           errorMsg.classList.add('show');
           submitted = false;
           // The signup has most likely landed, and some browsers never fire
